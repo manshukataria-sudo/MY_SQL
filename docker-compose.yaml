@@ -1,0 +1,14 @@
+services:
+  mysql:
+    image: mysql:lts
+    container_name: mysql-server
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - mysql_admin:/var/lib/mysql
+
+volumes:
+  mysql_admin:
